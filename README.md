@@ -19,10 +19,12 @@ CodeCraft/
 ├── CHANGELOG.md
 └── skills/
     └── code-craft/
-        └── SKILL.md
+        ├── SKILL.md
+        └── agents/
+            └── openai.yaml
 ```
 
-所有規則集中在單一 `SKILL.md`（約 1,700 tokens）。語言規則目前篇幅很小，拆成獨立檔案省下的 Token 有限，反而多一次讀檔，也可能被模型漏讀；日後某語言規則明顯變長時，再拆到 `references/`。
+所有規則集中在單一 `SKILL.md`（約 1,700 tokens）。語言規則目前篇幅很小，拆成獨立檔案省下的 Token 有限，反而多一次讀檔，也可能被模型漏讀；日後某語言規則明顯變長時，再拆到 `references/`。`agents/openai.yaml` 提供 Codex 介面使用的顯示名稱、簡短說明與預設提示。
 
 ## 安裝
 
@@ -47,15 +49,16 @@ Skill 只有在觸發後才會生效，因此「以繁體中文回覆」在未�
 
 ## 與其他 Skill 的分工
 
-- **SpecKeeper：** 負責確認設計規格、決策狀態與權威來源。
+- **SpecKeeper：** 建立與維護設計規格，管理定案狀態、權威來源與待決事項。
+- **DocCraft：** 撰寫與改寫給人或 AI 代理讀的文件。
 - **CodeCraft：** 依確認的規格實作程式，並執行相關驗證。
-- **RepoFlow：** 負責 Commit、分支、PR 等版本控制流程。
-- **CodeReview：** 負責由獨立審查者進行程式碼審查。
+- **GameVerify：** 以情境試算與對照測試驗證遊戲規則與實作，回報反例與規則缺口。
+- **RepoFlow：** 負責 Git 工作樹、Commit、分支、PR 與合併程序。
 
-CodeCraft 可以獨立安裝，不強制依賴其他 Skill。專案有更明確的規則時，以專案規範為準。
+每個 Skill 都可以獨立安裝，不強制依賴其他 Skill。專案有更明確的規範時，以專案規範為準。
 
 ## 維護
 
-- 目前版本：`v0.2.0`，尚未經 Claude Code 或 Codex 實際功能測試。
+- 版本紀錄見 [CHANGELOG.md](CHANGELOG.md)；尚未經 Claude Code 或 Codex 實際功能測試。
 - 發布新版本前，建議測試：單數命名與 `itor` 是否確實套用、lint 衝突處理、最小修改、驗證失敗處理、分析模式不改檔、Git 操作授權。
 - 未預先加入 `LICENSE`；公開授權方式由 Repository 擁有人決定。
