@@ -1,0 +1,4 @@
+interface:
+  display_name: "CodeCraft"
+  short_description: "以最小變更實作程式，遵循既有設計並實際驗證"
+  default_prompt: "使用 $code-craft 依現有設計實作指定變更，完成後執行相關測試並回報結果。"

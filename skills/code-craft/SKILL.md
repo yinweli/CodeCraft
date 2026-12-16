@@ -5,6 +5,8 @@ description: >
   Use for feature development, bug fixes, code changes, refactoring requested by
   the user, and related test/build/lint verification. Apply project conventions
   and language-specific coding rules when relevant.
+  Not for documentation-only changes, design specification decisions, or Git
+  commits, branches, and PRs.
 ---
 
 # CodeCraft
