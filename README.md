@@ -61,5 +61,6 @@ Skill 只有在觸發後才會生效，因此「以繁體中文回覆」在未�
 ## 維護
 
 - 版本紀錄見 [CHANGELOG.md](CHANGELOG.md)；尚未經 Claude Code 或 Codex 實際功能測試。
+- 每個 PR 直接在 CHANGELOG 寫入新版號，不使用 Unreleased。
 - 發布新版本前，建議測試：單數命名與 `itor` 是否確實套用、lint 衝突處理、最小修改、驗證失敗處理、分析模式不改檔、Git 操作授權。
 - 未預先加入 `LICENSE`；公開授權方式由 Repository 擁有人決定。
